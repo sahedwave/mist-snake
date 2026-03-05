@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIST Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="classic" data-snake-style="neon">
+    <main class="app">
+      <section class="panel">
+        <div class="topbar">
+          <h1>MIST Snake</h1>
+          <div class="top-controls">
+            <label class="theme-pick" for="themeSelect">Theme
+              <select id="themeSelect">
+                <option value="classic">Classic</option>
+                <option value="sunset">Sunset</option>
+                <option value="mint">Mint</option>
+              </select>
+            </label>
+            <label class="theme-pick" for="snakeStyleSelect">Snake
+              <select id="snakeStyleSelect">
+                <option value="neon">Neon Tube</option>
+                <option value="glass">Glass</option>
+                <option value="pixel">Pixel Block</option>
+                <option value="metal">Metallic</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="weapon-rack" id="weaponRack">Weapons: Ct • Mid • Term final • Lab Test • Lab Mid</div>
+        <div class="creator-credit">Created by <strong>S Rahman</strong> from <strong>NE9</strong></div>
+
+        <p class="help">Arrow keys / WASD to move, <kbd>Space</kbd> to pause. Food is NE9, NE10, NE11...</p>
+
+        <div class="stats">
+          <span class="chip">Score: <strong id="score">0</strong></span>
+          <span class="chip">High: <strong id="highScore">0</strong></span>
+          <span class="chip">Speed: <strong id="speed">130ms</strong></span>
+          <span class="chip">Combo: <strong id="combo">x1</strong></span>
+          <span class="chip">Mission: <strong id="mission">0/5</strong></span>
+          <span class="chip">Time: <strong id="timeLeft">60s</strong></span>
+          <span class="chip" id="status">Running</span>
+        </div>
+
+        <div class="config-row">
+          <label for="timeLimitInput">Time limit (seconds)
+            <input id="timeLimitInput" type="number" min="15" max="600" step="15" value="60" />
+          </label>
+          <label class="sound-toggle">
+            <input id="soundToggle" type="checkbox" checked />
+            Sound
+          </label>
+        </div>
+
+        <div class="mood-box" id="moodBox" aria-live="polite">
+          <div class="soldier-avatar" id="soldierAvatar">🪖 🙂</div>
+          <div class="mood-text">
+            <strong id="moodTitle">Soldier mood: Happy</strong>
+            <span id="moodHint">Keep feeding NE foods to keep morale high.</span>
+          </div>
+        </div>
+
+        <div class="board-wrap" id="boardWrap">
+          <div id="board" class="board" aria-label="Snake game board"></div>
+          <div id="effectsLayer" class="effects-layer" aria-hidden="true"></div>
+          <div id="playerIdBadge" class="player-id-badge">ID: --</div>
+          <div id="startOverlay" class="start-overlay">
+            <h2>Entry Door</h2>
+            <p>Enter your User ID to start mission.</p>
+            <label class="entry-label" for="userIdInput">User ID</label>
+            <input
+              id="userIdInput"
+              class="entry-input"
+              type="number"
+              inputmode="numeric"
+              placeholder="202228001 - 209928050"
+            />
+            <p id="entryError" class="entry-error" aria-live="polite"></p>
+            <p id="entryCompliment" class="entry-compliment" aria-live="polite"></p>
+            <button id="startBtn" type="button">Enter & Start</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="pauseBtn" type="button">Pause</button>
+          <button id="restartBtn" type="button">Restart</button>
+        </div>
+
+        <div class="controls" aria-label="Touch controls">
+          <button class="ctrl up" data-dir="up" type="button">Up</button>
+          <button class="ctrl left" data-dir="left" type="button">Left</button>
+          <button class="ctrl down" data-dir="down" type="button">Down</button>
+          <button class="ctrl right" data-dir="right" type="button">Right</button>
+        </div>
+
+        <div class="leaderboard">
+          <h3>Local Leaderboard</h3>
+          <ol id="leaderboardList"></ol>
+        </div>
+      </section>
+
+      <dialog id="gameOverModal" class="modal">
+        <h2 id="modalTitle">Game Over</h2>
+        <p id="modalSummary"></p>
+        <button id="modalRestartBtn" type="button">Play Again</button>
+      </dialog>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
